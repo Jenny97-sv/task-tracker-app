@@ -121,6 +121,7 @@ export function createDefaultSettings(preferDark: boolean): Settings {
         soundEnabled: true,
         font: "sans",
         fontScale: "default",
-        colors: { ...THEME_PRESETS[preferDark ? "dark" : "light"].colors },
+        // colors: { ...THEME_PRESETS[preferDark ? "dark" : "light"].colors },
+        colors: { ...THEME_PRESETS.forest.colors },
     };
 }
