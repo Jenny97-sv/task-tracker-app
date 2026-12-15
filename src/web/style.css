@@ -1,0 +1,437 @@
+/* Colors and font are set from the Settings page (see theme.ts).
+   The values here are fallbacks used until the theme is applied. */
+:root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --accent: #2f6fed;
+    --status-todo: #c4cdd5;
+    --status-doing: #f0b429;
+    --status-done: #2f9e44;
+    --status-scrapped: #e03131;
+    --progress-low: #e03131;
+    --progress-high: #2f9e44;
+
+    --text: #1f2933;
+    --on-surface: #1f2933;
+    --on-accent: #ffffff;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-scale: 1;
+
+    --checkbox-size: 0.7rem;
+
+    --danger: #e03131;
+    --on-danger: #ffffff;
+
+    --text-muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+    --muted-on-surface: color-mix(in srgb, var(--on-surface) 62%, var(--surface));
+    --border: color-mix(in srgb, var(--on-surface) 25%, var(--surface));
+    --radius: 8px;
+}
+
+html {
+    font-size: calc(100% * var(--font-scale));
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* [hidden] {
+    display: none !important;
+} */
+
+body {
+    margin: 0;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ---------- Navigation ---------- */
+
+.top-bar {
+    border-bottom: 1px solid color-mix(in srgb, var(--text) 15%, var(--bg));
+}
+
+.top-bar nav {
+    display: flex;
+    gap: 0.5rem;
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+}
+
+.nav-link {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.nav-link:hover {
+    background: color-mix(in srgb, var(--text) 10%, var(--bg));
+}
+
+.nav-link[aria-current="page"] {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.app {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 2rem;
+}
+
+h1 {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Forms and buttons ---------- */
+
+form {
+    display: flex;
+    gap: 0.5rem;
+}
+
+input[type="text"],
+select {
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--on-surface);
+}
+
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+}
+
+button {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    cursor: pointer;
+}
+
+button.secondary {
+    background: color-mix(in srgb, var(--text) 14%, var(--bg));
+    color: var(--text);
+    &[aria-pressed="true"] {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+}
+
+button.danger {
+    background: var(--danger);
+    color: var(--on-danger);
+}
+
+.icon-button {
+    padding: 0.25rem 0.6rem;
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+}
+
+.icon-button:hover {
+    opacity: 1;
+}
+
+.link-button {
+    padding: 0.25rem 0;
+    margin-bottom: 0.5rem;
+    background: transparent;
+    color: var(--text);
+    text-decoration: underline;
+}
+
+input[type="checkbox"] {
+    width: calc(var(--checkbox-size) * var(--font-scale));
+    height: calc(var(--checkbox-size) * var(--font-scale));
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+}
+
+#message,
+#home-message,
+#data-message {
+    min-height: 1.5rem;
+    color: var(--text-muted);
+}
+
+#summary,
+#home-summary {
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* ---------- Cards and task rows ---------- */
+
+.card-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.card-list > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    background: var(--surface);
+    color: var(--on-surface);
+    border-left: 4px solid var(--status-todo);
+    border-radius: var(--radius);
+}
+
+.card-list .title {
+    flex: 1;
+    min-width: 8rem;
+    overflow-wrap: anywhere;
+}
+
+.card-list select {
+    padding: 0.4rem;
+    font-size: 0.9rem;
+}
+
+li.status-doing {
+    border-left-color: var(--status-doing);
+}
+
+li.status-done {
+    border-left-color: var(--status-done);
+}
+
+li.status-done .title {
+    text-decoration: line-through;
+    color: var(--muted-on-surface);
+}
+
+li.status-scrapped {
+    border-left-color: var(--status-scrapped);
+    opacity: 0.7;
+}
+
+li.status-scrapped .title {
+    text-decoration: line-through;
+    font-style: italic;
+}
+
+/* ---------- Task list header ---------- */
+
+.list-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.list-header h1 {
+    flex: 1;
+    margin: 0;
+    text-align: left;
+}
+
+/* ---------- List cards on the home page ---------- */
+
+/* The card color is a mix between two settings, based on the progress */
+.list-card {
+    --card-color: color-mix(in oklch, var(--progress-low), var(--progress-high) var(--progress, 0%));
+}
+
+.card-list > li.list-card {
+    border-left-color: var(--card-color);
+    /* background-color: calc(var(--card-color)); */
+}
+
+.card-list > li.list-card.empty {
+    border-left-color: var(--status-todo);
+}
+
+.card-open {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    min-width: 8rem;
+    padding: 0.25rem 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+}
+
+.card-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.card-progress {
+    font-size: 0.85rem;
+    color: var(--muted-on-surface);
+}
+
+.bar {
+    align-self: stretch;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--on-surface) 14%, var(--surface));
+}
+
+.bar-fill {
+    width: var(--progress);
+    height: 100%;
+    background: var(--card-color);
+}
+
+/* ---------- Settings ---------- */
+
+.settings-section {
+    margin-bottom: 1.75rem;
+}
+
+.settings-section h2 {
+    margin: 0 0 0.75rem;
+    font-size: 1.1rem;
+}
+
+.hint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.color-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.9rem;
+    background: var(--surface);
+    color: var(--on-surface);
+    border-radius: var(--radius);
+}
+
+.color-field input[type="color"] {
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+}
+
+.contrast-list {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.contrast-list li.warn {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.setting-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.confirm-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--surface);
+    color: var(--on-surface);
+    border-radius: var(--radius);
+}
+
+.confirm-row span {
+    flex: 1;
+    min-width: 10rem;
+}
+
+/* ---------- Celebration ---------- */
+
+.celebration {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 100;
+    animation: celebration-fade 1.6s ease-out forwards;
+}
+
+.celebration-emoji {
+    font-size: 6rem;
+    animation: celebration-pop 1.6s ease-out forwards;
+}
+
+.celebration-text {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--on-surface);
+    background: var(--surface);
+    border: 2px solid var(--status-done);
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes celebration-pop {
+    0% { transform: scale(0.2) rotate(-20deg); opacity: 0; }
+    25% { transform: scale(1.3) rotate(10deg); opacity: 1; }
+    45% { transform: scale(1) rotate(0deg); }
+    100% { transform: translateY(-80px) scale(1); opacity: 0; }
+}
+
+@keyframes celebration-fade {
+    0%, 70% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .celebration-emoji {
+        animation: none;
+    }
+}
