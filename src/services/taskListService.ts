@@ -27,7 +27,7 @@ export function createList(lists: TaskList[], name: string): CreateListResult {
         return {status: "duplicate"};
     }
 
-    const list: TaskList = { id: getNextId(lists), name: cleanName, tasks: []};
+    const list: TaskList = { id: getNextId(lists), name: cleanName, tasks: [], view: "list"};
     lists.push(list);
     return {status: "created", list};
 }

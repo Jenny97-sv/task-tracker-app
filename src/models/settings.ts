@@ -64,6 +64,7 @@ export const COLOR_KEYS = Object.keys(COLOR_LABELS) as (keyof ThemeColors)[];
 
 export interface Settings {
     soundEnabled: boolean;
+    finishedLast: boolean;
     font: FontKey;
     fontScale: FontScaleKey;
     colors: ThemeColors;
@@ -119,6 +120,7 @@ export const THEME_PRESETS: Record<PresetKey, {label: string; colors: ThemeColor
 export function createDefaultSettings(preferDark: boolean): Settings {
     return {
         soundEnabled: true,
+        finishedLast: true,
         font: "sans",
         fontScale: "default",
         // colors: { ...THEME_PRESETS[preferDark ? "dark" : "light"].colors },

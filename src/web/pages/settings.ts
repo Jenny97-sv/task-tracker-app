@@ -27,6 +27,7 @@ const importInput = getElement<HTMLInputElement>("import-input");
 const importConfirm = getElement<HTMLDivElement>("import-confirm");
 const dataMessage = getElement<HTMLParagraphElement>("data-message");
 const resetArea = getElement<HTMLDivElement>("reset-area");
+const finishedLastToggle = getElement<HTMLInputElement>("finished-last-toggle");
 
 const colorInputs = new Map<keyof ThemeColors, HTMLInputElement>();
 let confirmingReset = false;
@@ -59,6 +60,7 @@ function syncControls(): void {
     }
     fontSelect.value = settings.font;
     soundToggle.checked = settings.soundEnabled;
+    finishedLastToggle.checked = settings.finishedLast;
     renderFontScaleButtons();
     applyAndShow();
 }
@@ -180,6 +182,11 @@ soundToggle.addEventListener("change", () => {
     if (settings.soundEnabled) {
         playSuccessSound(); // a preview, and it unlocks audio on phones
     }
+});
+
+finishedLastToggle.addEventListener("change", () => {
+    settings.finishedLast = finishedLastToggle.checked;
+    saveSettings();
 });
 
 // ---------- Data: export and import ----------

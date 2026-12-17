@@ -5,6 +5,7 @@ import type {
     RenameListResult,
     RenameTaskResult,
     Task,
+    UpdateTaskResult,
 } from "../models/task.js";
 
 const WIDTH = 32;
@@ -74,5 +75,18 @@ export function formatRenameListResult(result: RenameListResult): string {
             return "Another list already has that name!";
         case "not-found":
             return "List not found!";
+    }
+}
+
+export function formatUpdateResult(result: UpdateTaskResult): string {
+    switch (result) {
+        case "updated":
+            return "Task updated.";
+        case "empty":
+            return "Task title cannot be empty!";
+        case "duplicate":
+            return "Another task already has that title!";
+        case "not-found":
+            return "Task not found!";
     }
 }

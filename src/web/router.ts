@@ -3,6 +3,7 @@ import { lists } from "./state.js";
 
 export type Route =
     | { page: "home" }
+    | { page: "workspace" }
     | { page: "settings" }
     | { page: "list"; id: number };
 
@@ -11,6 +12,9 @@ export function parseRoute(): Route {
 
     if (hash === "#settings") {
         return { page: "settings" };
+    }
+    if (hash === "#workspace") {
+        return { page: "workspace" };
     }
 
     const match = /^#list-(\d+)$/.exec(hash);

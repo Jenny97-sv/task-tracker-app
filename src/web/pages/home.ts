@@ -6,7 +6,7 @@ import {
     renameList,
 } from "../../services/taskListService.js";
 import { formatCreateListResult, formatRenameListResult } from "../../ui/taskPrinter.js";
-import { createButton, createIconButton, getElement } from "../dom.js";
+import { createActions, createButton, createIconButton, getElement } from "../dom.js";
 import { navigateToList } from "../router.js";
 import { lists, saveLists } from "../state.js";
 
@@ -59,12 +59,16 @@ function buildRenameCard(taskList: TaskList, card: HTMLLIElement): HTMLInputElem
 
     card.append(
         nameInput,
-        createIconButton("✓", "Save list name", () => saveRename(taskList.id, nameInput.value)),
-        createIconButton("↩", "Cancel renaming", () => {
-            renamingListId = undefined;
-            homeMessage.textContent = "";
-            render();
-        }),
+        createActions(
+            createIconButton("✓", "Save list name", () =>
+                saveRename(taskList.id, nameInput.value),
+            ),
+            createIconButton("↩", "Cancel renaming", () => {
+                renamingListId = undefined;
+                homeMessage.textContent = "";
+                render();
+            }),
+        ),
     );
     return nameInput;
 }
@@ -77,25 +81,27 @@ function buildDeleteCard(taskList: TaskList, card: HTMLLIElement): void {
 
     card.append(
         question,
-        createButton(
-            "Delete",
-            `Confirm deleting ${taskList.name}`,
-            () => {
-                deleteList(lists, taskList.id);
-                confirmingDeleteId = undefined;
-                homeMessage.textContent = `List deleted: ${taskList.name}`;
-                update();
-            },
-            "danger",
-        ),
-        createButton(
-            "Cancel",
-            "Cancel deleting",
-            () => {
-                confirmingDeleteId = undefined;
-                render();
-            },
-            "secondary",
+        createActions(
+            createButton(
+                "Delete",
+                `Confirm deleting ${taskList.name}`,
+                () => {
+                    deleteList(lists, taskList.id);
+                    confirmingDeleteId = undefined;
+                    homeMessage.textContent = `List deleted: ${taskList.name}`;
+                    update();
+                },
+                "danger",
+            ),
+            createButton(
+                "Cancel",
+                "Cancel deleting",
+                () => {
+                    confirmingDeleteId = undefined;
+                    render();
+                },
+                "secondary",
+            ),
         ),
     );
 }
@@ -140,18 +146,20 @@ function buildNormalCard(taskList: TaskList, card: HTMLLIElement): void {
 
     card.append(
         openButton,
-        createIconButton("✎", `Rename ${taskList.name}`, () => {
-            renamingListId = taskList.id;
-            confirmingDeleteId = undefined;
-            homeMessage.textContent = "";
-            render();
-        }),
-        createIconButton("🗑", `Delete ${taskList.name}`, () => {
-            confirmingDeleteId = taskList.id;
-            renamingListId = undefined;
-            homeMessage.textContent = "";
-            render();
-        }),
+        createActions(
+            createIconButton("✎", `Rename ${taskList.name}`, () => {
+                renamingListId = taskList.id;
+                confirmingDeleteId = undefined;
+                homeMessage.textContent = "";
+                render();
+            }),
+            createIconButton("🗑", `Delete ${taskList.name}`, () => {
+                confirmingDeleteId = taskList.id;
+                renamingListId = undefined;
+                homeMessage.textContent = "";
+                render();
+            }),
+        ),
     );
 }
 

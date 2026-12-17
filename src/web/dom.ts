@@ -30,3 +30,25 @@ export function createIconButton(
 ): HTMLButtonElement {
     return createButton(label, ariaLabel, onClick, "icon-button");
 }
+
+export function createActions(...buttons: HTMLButtonElement[]): HTMLDivElement {
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    actions.append(...buttons);
+    return actions;
+}
+
+export function createField(
+    labelText: string,
+    control: HTMLElement,
+    className = "",
+): HTMLLabelElement {
+    const label = document.createElement("label");
+    label.className = className ? `field ${className}` : "field";
+
+    const text = document.createElement("span");
+    text.textContent = labelText;
+
+    label.append(text, control);
+    return label;
+}

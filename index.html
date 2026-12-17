@@ -4,12 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Task Tracker</title>
+    <meta name="description" content="A task tracker with lists, statuses, themes and a celebration sound when you finish a task." />
     <link rel="stylesheet" href="/src/web/style.css" />
 </head>
 <body>
     <header class="top-bar">
         <nav aria-label="Main">
             <a href="#lists" id="nav-lists" class="nav-link">Lists</a>
+            <a href="#workspace" id="nav-workspace" class="nav-link">Overview</a>
             <a href="#settings" id="nav-settings" class="nav-link">Settings</a>
         </nav>
     </header>
@@ -31,6 +33,7 @@
         <section id="list-view" hidden>
             <button type="button" id="back-button" class="link-button">← All lists</button>
             <div id="list-header" class="list-header"></div>
+            <div id="view-switch" class="button-row" role="group" aria-label="View"></div>
 
             <form id="add-form">
                 <input id="task-input" type="text" placeholder="New task..." aria-label="New task" autocomplete="off" />
@@ -39,7 +42,54 @@
 
             <p id="message" role="status"></p>
             <ul id="task-list" class="card-list"></ul>
+            <div id="board" class="board"></div>
             <p id="summary"></p>
+        </section>
+
+        <section id="workspace-view" hidden>
+            <p class="eyebrow">Your workspace</p>
+            <h1>Overview</h1>
+            <p class="hint">Organize your work and keep track of your progress.</p>
+
+            <div id="stat-cards" class="stat-cards"></div>
+
+            <div class="progress-card" id="progress-card">
+                <div class="progress-head">
+                    <strong>Overall progress</strong>
+                    <span id="overall-percent">0%</span>
+                </div>
+                <div class="bar" id="overall-bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="bar-fill"></div>
+                </div>
+            </div>
+
+            <h2>All tasks</h2>
+            <div class="filters">
+                <label class="field search-field">
+                    <span>Search tasks</span>
+                    <input id="search-input" type="search" placeholder="Search by title..." autocomplete="off" />
+                </label>
+                <label class="field">
+                    <span>List</span>
+                    <select id="list-filter"></select>
+                </label>
+                <label class="field">
+                    <span>Status</span>
+                    <select id="status-filter"></select>
+                </label>
+                <label class="field">
+                    <span>Priority</span>
+                    <select id="priority-filter"></select>
+                </label>
+                <label class="field">
+                    <span>Sort by</span>
+                    <select id="sort-select"></select>
+                </label>
+            </div>
+
+            <p id="task-count" role="status"></p>
+            <p id="empty-state" hidden>No tasks available.</p>
+            <ul id="workspace-list" class="card-list"></ul>
         </section>
 
         <section id="settings-view" hidden>
@@ -68,6 +118,14 @@
                 <label class="setting-row">
                     <input type="checkbox" id="sound-toggle" />
                     Play a sound when a task is completed
+                </label>
+            </section>
+
+            <section class="settings-section">
+                <h2>Task lists</h2>
+                <label class="setting-row">
+                    <input type="checkbox" id="finished-last-toggle" />
+                    Show finished tasks (done and scrapped) last
                 </label>
             </section>
 

@@ -36,9 +36,9 @@ html {
     box-sizing: border-box;
 }
 
-/* [hidden] {
+[hidden] {
     display: none !important;
-} */
+}
 
 body {
     margin: 0;
@@ -80,7 +80,7 @@ body {
 .app {
     max-width: 30rem;
     margin: 0 auto;
-    padding: 1rem 1rem 2rem;
+    padding: 1rem 1rem 5rem;
 }
 
 h1 {
@@ -92,10 +92,15 @@ h1 {
 
 form {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 
-input[type="text"],
+form input[type="text"] {
+    flex: 1 1 12rem;
+    height: 2rem;
+}
+
 select {
     padding: 0.75rem;
     font-size: 1rem;
@@ -204,7 +209,7 @@ input[type="checkbox"] {
 }
 
 .card-list select {
-    padding: 0.4rem;
+    padding: 0.5rem;
     font-size: 0.9rem;
 }
 
@@ -244,6 +249,12 @@ li.status-scrapped .title {
     flex: 1;
     margin: 0;
     text-align: left;
+}
+
+.list-form, #list-input, #task-input {
+    font-family: inherit;
+    font-size: var(--font-scale);
+    padding: 1.5rem;
 }
 
 /* ---------- List cards on the home page ---------- */
@@ -434,4 +445,353 @@ li.status-scrapped .title {
     .celebration-emoji {
         animation: none;
     }
+}
+
+.actions {
+    display: flex;
+    gap: 0.25rem;
+    flex-shrink: 0;
+    margin-left: 0;
+}
+
+.card-list input[type="text"] {
+    flex: 1 1 1rem;
+}
+
+.list-header {
+    flex-wrap: wrap;
+}
+
+.list-header input[type="text"] {
+    flex: 1 1 10rem;
+}
+
+#summary {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+}
+
+.summary-item {
+    white-space: nowrap;
+}
+
+/* Bigger tap targets on touch screens */
+@media (pointer: coarse) {
+    .icon-button {
+        padding: 0.5rem 0.75rem;
+    }
+}
+
+/* ---------- Board view ---------- */
+
+body.wide-layout .app,
+body.wide-layout .top-bar nav {
+    max-width: 80rem;
+}
+
+.board {
+    /* width: 100%; */
+    display: grid;
+    grid-template-columns: repeat(4, minmax(15rem, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x proximity;
+}
+
+.board-column {
+    --column-color: var(--status-todo);
+    min-height: 12rem;
+    max-width: 14rem;
+    padding: 0.5rem;
+    background: color-mix(in srgb, var(--text) 6%, var(--bg));
+    border-top: 4px solid var(--column-color);
+    border-radius: var(--radius);
+    scroll-snap-align: start;
+}
+.board-column.status-doing {
+    --column-color: var(--status-doing);
+}
+
+.board-column.status-done {
+    --column-color: var(--status-done);
+}
+
+.board-column.status-scrapped {
+    --column-color: var(--status-scrapped);
+}
+
+.board-column.drag-over {
+    outline: 2px dashed var(--accent);
+    outline-offset: -2px;
+}
+
+.board-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0.25rem 0.25rem 0.75rem;
+    font-size: 1rem;
+}
+
+.board-count {
+    min-width: 1.5rem;
+    padding: 0 0.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    background: color-mix(in srgb, var(--text) 14%, var(--bg));
+    border-radius: 999px;
+}
+
+.board-cards {
+    min-height: 4rem;
+}
+
+.board-cards:empty::before {
+    content: "Nothing here yet";
+    display: block;
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.board li[draggable="true"] {
+    cursor: grab;
+}
+
+.board li.dragging {
+    opacity: 0.4;
+}
+
+/* ---------- Task details: priority, description and time ---------- */
+
+.task-details {
+    flex: 1 1 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.task-description {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted-on-surface);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.task-description.empty {
+    font-style: italic;
+}
+
+.task-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.badge {
+    --badge-color: var(--status-todo);
+    padding: 0.1rem 0.6rem;
+    font-size: 0.8rem;
+    color: var(--on-surface);
+    background: color-mix(in srgb, var(--badge-color) 22%, var(--surface));
+    border: 1px solid color-mix(in srgb, var(--badge-color) 55%, var(--surface));
+    border-radius: 999px;
+}
+
+/* Priority colors follow the progress colors from the settings */
+.badge-priority-high {
+    --badge-color: var(--progress-low);
+}
+
+.badge-priority-medium {
+    --badge-color: color-mix(in oklch, var(--progress-low), var(--progress-high));
+}
+
+.badge-priority-low {
+    --badge-color: var(--progress-high);
+}
+
+.badge-status-todo {
+    --badge-color: var(--status-todo);
+}
+
+.badge-status-doing {
+    --badge-color: var(--status-doing);
+}
+
+.badge-status-done {
+    --badge-color: var(--status-done);
+}
+
+.badge-status-scrapped {
+    --badge-color: var(--status-scrapped);
+}
+
+.task-time {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-size: 0.85rem;
+    color: var(--muted-on-surface);
+}
+
+.task-time .time-exceeded {
+    font-weight: 700;
+    color: var(--on-surface);
+}
+
+/* ---------- Task editor ---------- */
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.85rem;
+}
+
+.field > span {
+    font-weight: 600;
+}
+
+input[type="number"],
+input[type="search"],
+textarea {
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--on-surface);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.task-editor {
+    flex: 1 1 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.75rem;
+}
+
+.task-editor .field-wide,
+.editor-actions,
+.editor-error {
+    grid-column: 1 / -1;
+}
+
+.task-editor input,
+.task-editor select,
+.task-editor textarea {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+}
+
+.editor-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.editor-error {
+    margin: 0;
+    font-weight: 600;
+}
+
+.editor-error:empty {
+    display: none;
+}
+
+/* ---------- Overview page ---------- */
+
+#workspace-view h1 {
+    margin: 0.25rem 0;
+    text-align: left;
+}
+
+.eyebrow {
+    margin: 1rem 0 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+}
+
+.stat-card,
+.progress-card {
+    padding: 1rem;
+    background: var(--surface);
+    color: var(--on-surface);
+    border-radius: var(--radius);
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--muted-on-surface);
+}
+
+.stat-value {
+    margin-top: 0.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.progress-card {
+    --card-color: color-mix(in oklch, var(--progress-low), var(--progress-high) var(--progress, 0%));
+    margin-bottom: 1.5rem;
+}
+
+.progress-head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.search-field {
+    grid-column: 1 / -1;
+}
+
+.filters input,
+.filters select {
+    width: 100%;
+}
+
+#task-count {
+    color: var(--text-muted);
+}
+
+#empty-state {
+    padding: 1rem;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.list-link {
+    font-size: 0.85rem;
+    color: var(--on-surface);
+    text-decoration: underline;
 }

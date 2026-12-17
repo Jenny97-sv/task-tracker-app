@@ -1,7 +1,9 @@
 import { COLOR_KEYS, createDefaultSettings, isFontKey, isFontScaleKey } from "../models/settings.js";
 import type { Settings, ThemeColors } from "../models/settings.js";
-import { isStatus } from "../models/task.js";
+
+import { isListView, isPriority, isStatus } from "../models/task.js";
 import type { Status, Task, TaskList } from "../models/task.js";
+import { normalizeMinutes } from "../services/taskService.js";
 
 const LISTS_KEY = "task-tracker.lists";
 const SETTINGS_KEY = "task-tracker.settings";
@@ -10,7 +12,8 @@ const OLD_SOUND_KEY = "task-tracker.sound"; // before settings existed
 
 // ---------- Validation of saved data ----------
 
-// Accepts old saved data too: tasks saved with "done: true/false" become a status.
+// Accepts old saved data too: missing fields get defaults, and "done: true"
+// from the first version becomes a status.
 function toTask(item: unknown): Task | undefined {
     if (typeof item !== "object" || item === null) {
         return undefined;
@@ -19,12 +22,22 @@ function toTask(item: unknown): Task | undefined {
     if (typeof raw.id !== "number" || typeof raw.title !== "string") {
         return undefined;
     }
+
     const status: Status = isStatus(raw.status)
         ? raw.status
         : raw.done === true
           ? "done"
           : "todo";
-    return { id: raw.id, title: raw.title, status };
+
+    return {
+        id: raw.id,
+        title: raw.title,
+        status,
+        priority: isPriority(raw.priority) ? raw.priority : "medium",
+        description: typeof raw.description === "string" ? raw.description : "",
+        estimatedMinutes: normalizeMinutes(Number(raw.estimatedMinutes)),
+        spentMinutes: normalizeMinutes(Number(raw.spentMinutes)),
+    };
 }
 
 function toTasks(items: unknown[]): Task[] {
@@ -39,7 +52,12 @@ function toList(item: unknown): TaskList | undefined {
     if (typeof raw.id !== "number" || typeof raw.name !== "string" || !Array.isArray(raw.tasks)) {
         return undefined;
     }
-    return { id: raw.id, name: raw.name, tasks: toTasks(raw.tasks) };
+    return { 
+        id: raw.id, 
+        name: raw.name, 
+        tasks: toTasks(raw.tasks), 
+        view: isListView(raw.view) ? raw.view : "list" 
+    };
 }
 
 function toLists(value: unknown): TaskList[] | undefined {
@@ -66,7 +84,7 @@ export function loadLists(): TaskList[] {
         const old = localStorage.getItem(OLD_TASKS_KEY);
         const oldParsed: unknown = old ? JSON.parse(old) : [];
         const oldTasks = Array.isArray(oldParsed) ? toTasks(oldParsed) : [];
-        return oldTasks.length > 0 ? [{ id: 1, name: "My tasks", tasks: oldTasks }] : [];
+        return oldTasks.length > 0 ? [{ id: 1, name: "My tasks", tasks: oldTasks, view: "list" }] : [];
     } catch {
         return [];
     }
@@ -116,6 +134,8 @@ export function loadSettings(): Settings {
         return {
             soundEnabled:
                 typeof data.soundEnabled === "boolean" ? data.soundEnabled : defaults.soundEnabled,
+            finishedLast: 
+                typeof data.finishedLast === "boolean" ? data.finishedLast : defaults.finishedLast,
             font: isFontKey(data.font) ? data.font : defaults.font,
             fontScale: isFontScaleKey(data.fontScale) ? data.fontScale : defaults.fontScale,
             colors,
